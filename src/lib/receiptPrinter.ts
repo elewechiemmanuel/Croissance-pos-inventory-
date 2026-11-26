@@ -89,8 +89,8 @@ export function generateReceiptHtml(sale: Sale, settings: Settings, paperSize: "
       <body>
         <div class="text-center">
           <div class="title">${settings.businessName || "CROISSANCE OIL & GAS LTD"}</div>
-          ${settings.rcNumber ? `<div>RC: \${settings.rcNumber}</div>` : ""}
-          ${settings.stationAddress ? `<div style="white-space: pre-line;">\${settings.stationAddress}</div>` : ""}
+          ${settings.rcNumber ? `<div>RC: ${settings.rcNumber}</div>` : ""}
+          ${settings.stationAddress ? `<div style="white-space: pre-line;">${settings.stationAddress}</div>` : ""}
           <div>Tel: 0816 478 2722</div>
         </div>
 
@@ -141,7 +141,7 @@ export function generateReceiptHtml(sale: Sale, settings: Settings, paperSize: "
           ${sale.discount > 0 ? `
           <tr>
             <td>Discount:</td>
-            <td class="text-right">-\${formatCurrency(sale.discount)}</td>
+            <td class="text-right">-${formatCurrency(sale.discount)}</td>
           </tr>
           ` : ""}
           <tr class="double-divider">
@@ -177,8 +177,8 @@ export function generateReceiptHtml(sale: Sale, settings: Settings, paperSize: "
  * Supports direct physical printer access, thermal paper sizes, and dedicated standalone tabs.
  */
 export async function printReceipt(
-  sale: Sale, 
-  settings: Settings, 
+  sale: Sale,
+  settings: Settings,
   paperSize: "thermal80" | "thermal58" | "standard" = "thermal80"
 ): Promise<boolean> {
   const html = generateReceiptHtml(sale, settings, paperSize);
@@ -237,7 +237,7 @@ export function downloadReceiptPdf(sale: Sale, settings: Settings) {
   const doc = new jsPDF({
     orientation: "portrait",
     unit: "mm",
-    format: [80, 195 + (sale.items.length * 8)] // Dynamic receipt height adjusted for branding
+    format: [80, 195 + (sale.items.length * 8)]
   });
 
   doc.setFont("courier", "bold");
@@ -343,7 +343,7 @@ export function downloadReceiptPdf(sale: Sale, settings: Settings) {
   y += 3.5;
   doc.text(`* ${sale.invoiceNumber} *`, 40, y, { align: "center" });
   y += 4;
-  
+
   doc.setFont("courier", "bold");
   doc.setFontSize(6.5);
   doc.text("Powered by Emmytex Favourite Global Ventures", 40, y, { align: "center" });
