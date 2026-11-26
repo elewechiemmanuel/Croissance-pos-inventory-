@@ -226,7 +226,7 @@ export function generateRawEscPosReceipt(sale: Sale, settings: Settings): string
   out += `THANK YOU FOR YOUR PATRONAGE!\n`;
   out += `Goods sold are not returnable.\n`;
   out += `* ${sale.invoiceNumber} *\n\n`;
-  out += `Powered by Emmytex Favourite Global Ventures\n\n\n`;
+  out += `Powered by Emmytex Favourite Global Ventures +234 7066841332\n\n\n`;
   return out;
 }
 
